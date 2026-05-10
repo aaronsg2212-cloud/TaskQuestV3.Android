@@ -1,0 +1,31 @@
+[
+  {
+    "id": "123",
+    "nom": "aaron",
+    "nivell": 1,
+    "xp": 0,
+    "tasques": [],
+    "estadistiques": [
+      {
+        "nom": "força",
+        "valor": 0
+      },
+      {
+        "nom": "intel·ligencia",
+        "valor": 0
+      },
+      {
+        "nom": "creativitat",
+        "valor": 0
+      },
+      {
+        "nom": "disciplina",
+        "valor": 0
+      },
+      {
+        "nom": "salut",
+        "valor": 0
+      }
+    ]
+  }
+]
