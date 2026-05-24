@@ -1,0 +1,31 @@
+services:           # Defineix els serveis (contenidors) que s'executaran
+  mongo:            # Nom del servei de la base de dades
+    container_name: mongodb       # Nom del contenidor
+    image: mongo                  # Imatge oficial de MongoDB
+    restart: always               # Es reinicia automàticament si cau
+    volumes:
+      - mongo_data:/data/db       # Persistència: guarda les dades al volum mongo_data
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root      # Usuari root de MongoDB
+      MONGO_INITDB_ROOT_PASSWORD: EwnizEv5  # Contrasenya del root
+
+
+  mongo-express:    # Nom del servei de la interfície web
+    depends_on:
+      - mongo                     # Espera que mongo arrenqui primer
+    container_name: mongo-express # Nom del contenidor
+    image: mongo-express          # Imatge oficial de Mongo Express
+    restart: always               # Es reinicia automàticament si cau
+    ports:
+      - 8081:8081                 # Exposa el port 8081 per accedir des del navegador
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://root:EwnizEv5@mongo:27017/  # URL de connexió a MongoDB
+      ME_CONFIG_BASICAUTH_ENABLED: true         # Activa l'autenticació bàsica
+      ME_CONFIG_BASICAUTH_USERNAME: user        # Usuari per accedir a Mongo Express
+      ME_CONFIG_BASICAUTH_PASSWORD: EwnizEv5   # Contrasenya per accedir a Mongo Express
+
+volumes:
+  mongo_data:       # Declara el volum per guardar les dades de MongoDB
+
