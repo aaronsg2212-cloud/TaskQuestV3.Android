@@ -11,9 +11,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        //modificació per a poder guardar el json d'android
-        val filePath = filesDir.absolutePath + "/usuaris.json"
-        val viewModel = UsuariViewModel(filePath)
+        val viewModel = UsuariViewModel("http://10.0.2.2:3000")
         setContent {
             App(viewModel)
         }

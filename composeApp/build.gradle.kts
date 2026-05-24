@@ -24,6 +24,7 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
             implementation("com.google.code.gson:gson:2.10.1")
+            implementation("io.ktor:ktor-client-okhttp:2.3.7")
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -35,6 +36,9 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation("com.google.code.gson:gson:2.10.1")
+            implementation("io.ktor:ktor-client-core:2.3.7")
+            implementation("io.ktor:ktor-client-content-negotiation:2.3.7")
+            implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.7")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -43,6 +47,7 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
             implementation("com.google.code.gson:gson:2.10.1")
+            implementation("io.ktor:ktor-client-cio:2.3.7")
         }
     }
 }

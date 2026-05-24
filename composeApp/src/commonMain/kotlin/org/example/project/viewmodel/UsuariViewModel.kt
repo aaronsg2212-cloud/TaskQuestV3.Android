@@ -1,6 +1,8 @@
 package viewmodel
 
-import persistencia.JsonRepository
+// import anterior amb json:import persistencia.JsonRepository
+//import per a l'api rest
+import persistencia.ApiRepository
 import core.Usuari
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
@@ -14,10 +16,10 @@ import models.MissioDiaria
  *
  * @property filePath ruta del fitxer JSON on es guarden les dades
  */
-class UsuariViewModel(filePath: String = "usuaris.json") {
+class UsuariViewModel(baseUrl: String = "http://localhost:3000") {
 
-    private val repository = JsonRepository(filePath)
-
+    //anterior amb json: private val repository = JsonRepository(filePath)
+    private val repository = ApiRepository(baseUrl)
     /** Usuari que ha iniciat sessió. Null si no hi ha cap sessió activa. */
     var usuariActual by mutableStateOf<Usuari?>(null)
 
